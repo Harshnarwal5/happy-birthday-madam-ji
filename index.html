@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Madamji 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body{
+ margin:0;
+ overflow:hidden;
+ font-family:'Poppins',sans-serif;
+ background: linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4e1);
+ color:black; /* TEXT BLACK */
+ text-align:center;
+}
+
+/* cute background hearts */
+body::before{
+ content:"💖 🧸 💕 💖 🧸 💕";
+ position:absolute;
+ font-size:40px;
+ opacity:0.2;
+ width:100%;
+ height:100%;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ flex-wrap:wrap;
+ pointer-events:none;
+}
+
+/* screens */
+.screen{
+ position:absolute;
+ width:100%;
+ height:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ opacity:0;
+ transition:1s;
+}
+.show{opacity:1;}
+
+/* text */
+.fadeText{
+ font-size:1.8em;
+ max-width:80%;
+ font-family:'Pacifico',cursive;
+ color:black;
+}
+
+/* heading */
+h1{
+ font-family:'Pacifico',cursive;
+ font-size:2.8em;
+ color:black;
+}
+
+/* floating hearts */
+.heart{
+ position:absolute;
+ animation:float 5s linear infinite;
+}
+@keyframes float{
+ 0%{transform:translateY(100vh);}
+ 100%{transform:translateY(-10vh);}
+}
+
+/* big heart */
+#bigHeart{
+ font-size:100px;
+ cursor:pointer;
+ animation:pulse 1s infinite;
+}
+@keyframes pulse{
+ 0%{transform:scale(1);}
+ 50%{transform:scale(1.2);}
+ 100%{transform:scale(1);}
+}
+
+/* click text */
+.clickText{
+ margin-top:10px;
+ font-family:'Pacifico';
+ color:black;
+}
+
+/* particles */
+.particle{
+ position:absolute;
+ font-size:18px;
+ animation:explode 1s forwards;
+}
+@keyframes explode{
+ to{
+  transform:translate(var(--x),var(--y));
+  opacity:0;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9bce45.mp3">
+</audio>
+
+<!-- screens -->
+<div class="screen show" id="s1"><h1>💖 Something Special For You 💖</h1></div>
+
+<div class="screen" id="s2"><div class="fadeText">Happy Birthday Madam ji 🌹</div></div>
+
+<div class="screen" id="s3"><div class="fadeText">Today I don't have expensive gifts to give you... All I can give you is my: 🎁</div></div>
+
+<div class="screen" id="s4">
+<div class="fadeText">
+Loyalty 🤝<br>Respect 💕<br>Love 💕<br>
+Time ⏳<br>Care 🌷<br>Support 💪 
+</div>
+</div>
+
+<div class="screen" id="s5">
+<div class="fadeText">
+
+On your special day 💖,<br> I wish you happiness that never ends💕, <br>love that never fades💕, <br>success that continues forever and memories that never get old💖. <br>I promise to love you more with each passing day🎁,<br> to laugh with you in joy 🌹,<br> and to be your strength in tough times. ✨<br>
+ 💖
+</div>
+</div>
+
+<div class="screen" id="s6">
+<div class="fadeText">
+Today's your day Baby girl, may all your dreams come true 🧿<br>
+
+Don't overthink, I'm all yours today, tomorrow, and forever💖<br>
+Stay happy always 😊<br>
+Keep shining 💫
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="s7">
+
+<h1 id="finalText" style="display:none;">🎂 Happy Birthday Madam ji 💖</h1>
+
+<div id="bigHeart" onclick="blast()">💖</div>
+<div class="clickText">Click the Heart 💕</div>
+
+</div>
+
+<script>
+
+/* floating hearts */
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="💖";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(Math.random()*20+10)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+},300);
+
+/* screens */
+let screens=["s1","s2","s3","s4","s5","s6","s7"];
+let i=0;
+setInterval(()=>{
+ if(i<screens.length-1){
+  document.getElementById(screens[i]).classList.remove("show");
+  i++;
+  document.getElementById(screens[i]).classList.add("show");
+ }
+},3500);
+
+/* heart blast */
+function blast(){
+ let heart=document.getElementById("bigHeart");
+ heart.style.display="none";
+
+ for(let i=0;i<25;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.innerHTML="💖";
+
+  p.style.setProperty('--x',(Math.random()*300-150)+"px");
+  p.style.setProperty('--y',(Math.random()*300-150)+"px");
+
+  p.style.left="50%";
+  p.style.top="50%";
+
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),1000);
+ }
+
+ setTimeout(()=>{
+  document.getElementById("finalText").style.display="block";
+ },800);
+}
+
+</script>
+
+</body>
+</html>
